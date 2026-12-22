@@ -9,7 +9,7 @@ On WAX the account is `atomicassets`. Another Antelope chain can deploy the same
 
 Read from `include/atomicassets.hpp` and `src/atomicassets.cpp` in the v2.0.0 tree. `backasset` still fails in that release; this repository does not call it.
 
-Course notes: [EDUCATION.md](./EDUCATION.md). Unsigned transfer/burn bodies and `Number` id refusal: [TRANSFER-SHAPE.md](./TRANSFER-SHAPE.md).
+Course notes: [EDUCATION.md](./EDUCATION.md). Unsigned transfer/burn: [TRANSFER-SHAPE.md](./TRANSFER-SHAPE.md). Unsigned `createoffer` (including market listing helper): [OFFER-SHAPE.md](./OFFER-SHAPE.md).
 
 ## What the tests lock
 
@@ -18,6 +18,7 @@ Course notes: [EDUCATION.md](./EDUCATION.md). Unsigned transfer/burn bodies and 
 | `propose` / `accept` / `reject` | One pending author swap. Owner can accept at `now`. Active permission waits `604800`s, then expires `604800`s after that. Reject keeps the author. |
 | `setRamPayer` / `setLastPayer` | New payer must already hold the id. Last payer is the greatest asset id, not a smaller id in the named collection. |
 | `previewCreateOffer` | `createoffer` may list several ids; may not offer to yourself. Shape only — no ownership check. |
+| `buildCreateOffer` / `buildMarketListingOffer` | Unsigned body; market path → `atomicmarket`, one sender asset. |
 | `previewCreateOfferHeld` | Same action after the shape checks. Ownership and the transferable flag use the contract sentences, including the asset id. |
 | `previewCancelOffer` / `previewAcceptOffer` / `previewDeclineOffer` | Sender cancels; recipient accepts or declines. Missing id uses the contract string. Auth only. |
 | `previewCreateTemplate` | Both flags false is refused; every other pair is allowed. |
@@ -30,7 +31,7 @@ Course notes: [EDUCATION.md](./EDUCATION.md). Unsigned transfer/burn bodies and 
 ## Related labs
 
 - `wax-ram-cleanup-garbage-collection-assistant` estimates bytes; it does not move `ram_payer`.
-- `wax-atomic-markets-and-trading-interface` previews `purchasesale` and refuses a second asset id on a sale; it does not build `createbuyo`.
+- `wax-atomic-markets-and-trading-interface` — `announcesale` / `purchasesale`; offer completes the listing path.
 - [wax-drops-and-pack-opening-experience](https://github.com/pixel-journey/wax-drops-and-pack-opening-experience) is the pack unbox and `claimunboxed` course. A deposit memo is not an unbox memo.
 - [wax-nft-backed-token-unlock-visualizer](https://github.com/pixel-journey/wax-nft-backed-token-unlock-visualizer) is the holder-split math that replaces native backing.
 - [wax-atomic-template-and-schema-explorer](https://github.com/pixel-journey/wax-atomic-template-and-schema-explorer) holds delete, lock, reduce-max, and mint refusals including empty `tokens_to_back`.
