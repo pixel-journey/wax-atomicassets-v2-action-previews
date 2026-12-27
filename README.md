@@ -9,7 +9,7 @@ On WAX the account is `atomicassets`. Another Antelope chain can deploy the same
 
 Read from `include/atomicassets.hpp` and `src/atomicassets.cpp` in the v2.0.0 tree. `backasset` still fails in that release; this repository does not call it.
 
-Course notes: [EDUCATION.md](./EDUCATION.md). Unsigned transfer/burn: [TRANSFER-SHAPE.md](./TRANSFER-SHAPE.md). Unsigned `createoffer` (including market listing helper): [OFFER-SHAPE.md](./OFFER-SHAPE.md).
+Course notes: [EDUCATION.md](./EDUCATION.md). Unsigned transfer/burn: [TRANSFER-SHAPE.md](./TRANSFER-SHAPE.md). Unsigned `createoffer` (including market listing helper): [OFFER-SHAPE.md](./OFFER-SHAPE.md). Accept / decline / cancel: [OFFER-LIFECYCLE.md](./OFFER-LIFECYCLE.md).
 
 ## What the tests lock
 
@@ -19,6 +19,7 @@ Course notes: [EDUCATION.md](./EDUCATION.md). Unsigned transfer/burn: [TRANSFER-
 | `setRamPayer` / `setLastPayer` | New payer must already hold the id. Last payer is the greatest asset id, not a smaller id in the named collection. |
 | `previewCreateOffer` | `createoffer` may list several ids; may not offer to yourself. Shape only — no ownership check. |
 | `buildCreateOffer` / `buildMarketListingOffer` | Unsigned body; market path → `atomicmarket`, one sender asset. |
+| `buildCancelOffer` / `buildAcceptOffer` / `buildDeclineOffer` | Sender cancels; recipient accepts or declines; `offer_id` stays a string. |
 | `previewCreateOfferHeld` | Same action after the shape checks. Ownership and the transferable flag use the contract sentences, including the asset id. |
 | `previewCancelOffer` / `previewAcceptOffer` / `previewDeclineOffer` | Sender cancels; recipient accepts or declines. Missing id uses the contract string. Auth only. |
 | `previewCreateTemplate` | Both flags false is refused; every other pair is allowed. |
