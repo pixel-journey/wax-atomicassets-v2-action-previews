@@ -9,7 +9,7 @@ On WAX the account is `atomicassets`. Another Antelope chain can deploy the same
 
 Read from `include/atomicassets.hpp` and `src/atomicassets.cpp` in the v2.0.0 tree. `backasset` still fails in that release; this repository does not call it.
 
-Course notes: [EDUCATION.md](./EDUCATION.md). Unsigned transfer/burn: [TRANSFER-SHAPE.md](./TRANSFER-SHAPE.md). Unsigned `createoffer` (including market listing helper): [OFFER-SHAPE.md](./OFFER-SHAPE.md). Accept / decline / cancel: [OFFER-LIFECYCLE.md](./OFFER-LIFECYCLE.md).
+Course notes: [EDUCATION.md](./EDUCATION.md). Unsigned transfer/burn: [TRANSFER-SHAPE.md](./TRANSFER-SHAPE.md). Mutable data + RAM payer: [docs/SET-DATA-RAM.md](./docs/SET-DATA-RAM.md). Unsigned `createoffer` (including market listing helper): [OFFER-SHAPE.md](./OFFER-SHAPE.md). Accept / decline / cancel: [OFFER-LIFECYCLE.md](./OFFER-LIFECYCLE.md).
 
 ## What the tests lock
 
@@ -17,6 +17,7 @@ Course notes: [EDUCATION.md](./EDUCATION.md). Unsigned transfer/burn: [TRANSFER-
 | --- | --- |
 | `propose` / `accept` / `reject` | One pending author swap. Owner can accept at `now`. Active permission waits `604800`s, then expires `604800`s after that. Reject keeps the author. |
 | `setRamPayer` / `setLastPayer` | New payer must already hold the id. Last payer is the greatest asset id, not a smaller id in the named collection. |
+| `buildSetAssetDataAction` / `buildSetRamPayerAction` | Unsigned bodies; asset ids decimal strings. |
 | `previewCreateOffer` | `createoffer` may list several ids; may not offer to yourself. Shape only — no ownership check. |
 | `buildCreateOffer` / `buildMarketListingOffer` | Unsigned body; market path → `atomicmarket`, one sender asset. |
 | `buildCancelOffer` / `buildAcceptOffer` / `buildDeclineOffer` | Sender cancels; recipient accepts or declines; `offer_id` stays a string. |
